@@ -15,24 +15,18 @@ export async function AlbumDetailPage(input) {
 
   try {
     const id =
-      typeof input === "string"
-        ? input
-        : input?.params?.id || input?.id;
+      typeof input === "string" ? input : input?.params?.id || input?.id;
 
     if (!id) {
       throw new Error("Album ID not found");
     }
 
     const album = await api.getAlbumDetail(id);
+    console.log(album);
 
-    const albumThumb = getImageUrl(
-      album.thumbnail,
-      album.thumbnails?.[0]?.url
-    );
+    const albumThumb = getImageUrl(album.thumbnail, album.thumbnails?.[0]?.url);
 
-    const tracks = Array.isArray(album.tracks?.items)
-      ? album.tracks.items
-      : [];
+    const tracks = Array.isArray(album.tracks?.items) ? album.tracks.items : [];
 
     app.innerHTML = `
       <div class="flex gap-6 mb-10">

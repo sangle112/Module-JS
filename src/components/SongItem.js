@@ -1,10 +1,8 @@
 export function SongItem(item) {
-  const thumb =
-    item.thumbnail ||
-    item.thumbnails?.[0]?.url ||
-    "";
+  const thumb = item.thumbnail || item.thumbnails?.[0]?.url || "";
 
   const type = item.type || "playlist";
+  console.log(thumb);
 
   return `
     <a
